@@ -6,7 +6,7 @@
 /*   By: mteriier </var/spool/mail/mteriier>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 19:20:50 by mteriier          #+#    #+#             */
-/*   Updated: 2025/11/17 18:56:20 by mteriier         ###   ########.fr       */
+/*   Updated: 2025/11/17 21:23:57 by mteriier         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,17 @@ void	my_parsing(char c, va_list args)
 	else if(c == 'p')
 		ft_putnbr_address((long)va_arg(args, void *));
 	else if(c == 'd')
-		return ;
+		ft_putnbr_fd(va_arg(args, int), 1);
 	else if(c == 'i')
 		ft_putnbr_fd(va_arg(args, int), 1);
 	else if(c == 'u')
-		return ;
+		ft_putnbr_base((long)va_arg(args, unsigned int), 1, 10, 0);
 	else if(c == 'x')
 		ft_putnbr_base((long)va_arg(args, int), 1, 16, 0);
 	else if(c == 'X')
 		ft_putnbr_base((long)va_arg(args, int), 1, 16, 1);
 	else if(c == '%')
-		return ;
+		ft_putchar_fd('%', 1);
 	else
 		return ;
 }
@@ -62,9 +62,9 @@ int	ft_printf(const char *str, ...)
 int	main(void)
 {
 	char	*ptr = "meilleur";
-	int	test = -23238778;
-	printf("Je suis le %i", test);
+	int	test = 23;
+	printf("Je suis le %%", test);
 	printf("\n");
-	ft_printf("Je suis le %i", test);
+	ft_printf("Je suis le %u", test);
 	printf("\n");
 }
