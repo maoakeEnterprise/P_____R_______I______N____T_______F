@@ -1,20 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_toupper.c                                       :+:      :+:    :+:   */
+/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mteriier <mteriier@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/10 13:21:22 by mteriier          #+#    #+#             */
-/*   Updated: 2025/11/10 13:28:38 by mteriier         ###   ########lyon.fr   */
+/*   Created: 2025/11/12 10:25:58 by mteriier          #+#    #+#             */
+/*   Updated: 2025/11/18 14:15:16 by mteriier         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_toupper(int c)
+#include "ft_printf.h"
+
+void	ft_putstr_fd(char *s, int fd, int *nb)
 {
-	if (c >= 'a' && c <= 'z')
+	size_t	len;
+
+	if (!s)
 	{
-		return (c - 32);
+		write(fd, "(null)", 6);
+		*nb = *nb + 6;
+		return ;
 	}
-	return (c);
+	len = ft_strlen(s);
+	write(fd, s, len);
+	*nb = *nb + len;
 }

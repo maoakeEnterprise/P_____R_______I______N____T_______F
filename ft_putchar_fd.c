@@ -1,28 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isinset.c                                       :+:      :+:    :+:   */
+/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mteriier </var/spool/mail/mteriier>        +#+  +:+       +#+        */
+/*   By: mteriier <mteriier@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/17 15:57:57 by mteriier          #+#    #+#             */
-/*   Updated: 2025/11/17 18:34:35 by mteriier         ###   ########.fr       */
+/*   Created: 2025/11/12 10:21:03 by mteriier          #+#    #+#             */
+/*   Updated: 2025/11/18 13:39:36 by mteriier         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-int	ft_isinset(char c, char *set)
+void	ft_putchar_fd(char c, int fd, int *nb)
 {
-	size_t	i;
-	size_t	j;
-
-	i = 0;
-	while (set[i])
-	{
-		if (c == set[i])
-			return (1);
-		i++;
-	}
-	return (0);
+	write(fd, &c, 1);
+	*nb = *nb + 1;
 }
